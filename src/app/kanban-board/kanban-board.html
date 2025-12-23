@@ -1,0 +1,80 @@
+        <div class="ngoaitab">
+        <div class="tab-content">
+            <div id="kanban" class=" tab-pane active"> <!--active khi mở web nó hiện nội dung này luôn, tab-pane hiện lên từ từ -->
+                <div class="timesearch">
+                    <div><span style="font-family: 'Nunito'; font-weight: 700; font-size: 16px; color: #204887;">> TIME WORKING</span>
+                    <p-button (click)="headAdd()" class="ml-2" [style]="{'background-color': '#07a3f0', height: '2rem', width: '2rem' }" icon="pi pi-plus" (click)="showaddDialog()"></p-button>
+                    <app-task [textHead] = "textHead" (visiblechange)="visibleChange($event)" [visible]="taskVisible" class="m-2" [data]="selectedTask" [isEdit]="isEdit" (saved)="onTaskSaved()"></app-task></div>
+                    <div class="usersprint">
+                        <div class="nhapuser">
+                    <!-- <p-button (click)="before = true; applyDateFilter = true">trước ngày</p-button>
+                    <p-datepicker [(ngModel)]="filterDate" placeholder="dd/mm/yyyy"/>
+                    <p-button (click)="before = false; applyDateFilter = true">sau ngày</p-button>  -->
+                    <label>Search</label>
+                    <!-- <p-button (click)="Search()" icon="pi pi-search" label="Search" severity="info"/> -->
+                    
+                    <input [(ngModel)]="searchInput" class="mr-6" pInputText type="text" placeholder="Search tên công việc">
+                    </div>
+                    <!-- <div class="nhapuser">
+                    <label>Search sprint</label>
+                    <select class="form-select" style="width: 200px;">
+                        <option >Chọn user</option>
+                        <option value="">User1</option>
+                        <option value="">user2</option>
+                        <option value="">user3</option>
+                    </select>
+                    </div> -->
+                    </div>
+                </div>
+                
+                <div class="grid h-auto" >
+                <app-columns-contains-task 
+                (dataChange)="opentask($event)"
+                [arr]="filterTasks('todo')"
+                bgColor ="bg-cyan-100"
+                name = "TO DO"
+                borderRight="border-right-1"
+                tcolor="text-cyan-400"
+                idcol="todo"
+                [cdkDropListData] = "data.todo"
+                [cdkDropListConnectedTo]="['doing','test','done']">
+                </app-columns-contains-task>
+              
+                <app-columns-contains-task 
+                (dataChange)="opentask($event)"
+                [arr]="filterTasks('doing')"
+                bgColor ="bg-yellow-100"
+                name = "DOING"
+                borderRight="border-right-1"
+                tcolor="text-yellow-400"
+                idcol="doing"
+                [cdkDropListData] = "data.doing"
+                [cdkDropListConnectedTo]="['todo','test','done']">
+                </app-columns-contains-task>
+              
+                <app-columns-contains-task 
+                (dataChange)="opentask($event)"
+                [arr]="filterTasks('test')"
+                bgColor ="bg-indigo-100"
+                name = "TEST"
+                borderRight="border-right-1"
+                tcolor="text-indigo-400"
+                idcol="test"
+                [cdkDropListData] = "data.test"
+                [cdkDropListConnectedTo]="['doing','todo','done']">
+                </app-columns-contains-task>
+              
+                <app-columns-contains-task 
+                (dataChange)="opentask($event)"
+                [arr]="filterTasks('done')"
+                bgColor ="bg-teal-100"
+                name = "DONE"
+                tcolor="text-teal-400"
+                idcol="done"
+                [cdkDropListData] = "data.done"
+                [cdkDropListConnectedTo]="['doing','test','todo']">
+                </app-columns-contains-task>
+            </div>
+            </div>
+        </div>
+        </div>
